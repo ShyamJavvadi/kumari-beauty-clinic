@@ -1,0 +1,105 @@
+.testimonials {
+  background-color: var(--color-white);
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+@media (min-width: 960px) {
+  .testimonials {
+    padding-block: var(--space-24);
+  }
+}
+
+.testimonials__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-12);
+}
+
+.testimonials__disclaimer {
+  max-width: 56ch;
+  color: var(--color-muted-charcoal);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .testimonials__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.testimonial-card {
+  background-color: var(--color-warm-ivory);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  transition: border-color var(--dur-state) var(--ease-state);
+}
+
+.testimonial-card:hover {
+  border-color: var(--color-champagne-gold);
+}
+
+.testimonial-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.testimonial-card__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-champagne-gold);
+}
+
+.testimonial-card__tag {
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-text);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.testimonial-card__quote {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--color-rich-charcoal);
+  flex: 1;
+}
+
+.testimonial-card__author {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testimonial-card__name {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-royal-burgundy);
+}
+
+.testimonial-card__service {
+  font-size: 0.8rem;
+  color: var(--color-muted-charcoal);
+}
