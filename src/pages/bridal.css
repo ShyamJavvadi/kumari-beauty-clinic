@@ -1,0 +1,314 @@
+.bridal-page {
+    background: #fff9f2;
+    color: #29201f;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: clip;
+}
+
+.bridal-page * {
+    box-sizing: border-box;
+}
+
+.bridal-page a {
+    text-decoration: none;
+}
+
+.bridal-page h1,
+.bridal-page h2,
+.bridal-page h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+}
+
+.bridal-label {
+    color: #7f5600;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+}
+
+.bridal-cta .bridal-label {
+    color: #f2d394;
+}
+
+.bridal-page h2 {
+    color: #780027;
+    font-size: clamp(36px, 4.5vw, 56px);
+    line-height: 1.12;
+}
+
+.bridal-page h2 span {
+    color: #c58a16;
+}
+
+.bridal-btn {
+    display: inline-block;
+    border: none;
+    background: #780027;
+    color: white;
+    padding: 16px 26px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.bridal-btn:hover {
+    background: #c58a16;
+    transform: translateY(-3px);
+}
+
+.bridal-hero {
+    min-height: 590px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: var(--bridal-hero-bg);
+    background-position: center 22%;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.bridal-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(49, 13, 26, .65);
+}
+
+.bridal-hero-content {
+    position: relative;
+    max-width: 800px;
+    padding: 70px 25px;
+    color: white;
+}
+
+.bridal-hero-content>span {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #eadccf;
+}
+
+.bridal-hero h1 {
+    font-size: clamp(52px, 7vw, 85px);
+    line-height: 1;
+    margin: 25px 0;
+    color: white;
+}
+
+.bridal-hero h1 i {
+    color: #e6bc71;
+    font-weight: 400;
+}
+
+.bridal-hero p {
+    max-width: 550px;
+    margin: 0 auto 30px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #f5e9e2;
+}
+
+.bridal-intro {
+    max-width: 850px;
+    margin: auto;
+    padding: 100px 25px;
+    text-align: center;
+}
+
+.bridal-intro h2 {
+    margin: 20px 0;
+}
+
+.bridal-intro p,
+.bridal-experience-content p,
+.bridal-cta p {
+    font-size: 13px;
+    line-height: 2;
+    color: #716562;
+}
+
+.bridal-services {
+    padding: 84px max(24px, calc((100% - 1280px) / 2));
+    background: #f6eee6;
+}
+
+.bridal-section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.bridal-section-heading h2 {
+    margin-bottom: 0;
+}
+
+.bridal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.bridal-card {
+    background: #fff9f2;
+    transition: .3s;
+}
+
+.bridal-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(41, 32, 31, .12);
+}
+
+.bridal-card-image {
+    height: 330px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bridal-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.bridal-card:hover img {
+    transform: scale(1.06);
+}
+
+.bridal-card-image span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 9px 13px;
+    background: #fff9f2;
+    color: #780027;
+    font-family: "Cormorant Garamond", serif;
+}
+
+.bridal-card-content {
+    padding: 25px;
+}
+
+.bridal-card-content h3 {
+    font-size: 29px;
+    color: #780027;
+    margin: 0 0 12px;
+}
+
+.bridal-card-content p {
+    color: #5f5350;
+    font-size: 14px;
+    line-height: 1.65;
+    min-height: 52px;
+}
+
+.bridal-card-content a,
+.bridal-card-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 0 0 6px;
+    border: none;
+    border-bottom: 1px solid #c58a16;
+    background: none;
+    color: #780027;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bridal-experience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    background: #fff9f2;
+}
+
+.bridal-experience-image img {
+    display: block;
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+}
+
+.bridal-experience-content {
+    padding: 60px 12%;
+}
+
+.bridal-experience-content h2 {
+    margin: 20px 0;
+}
+
+.bridal-experience-content p {
+    margin-bottom: 28px;
+}
+
+.bridal-cta {
+    padding: 100px 20px;
+    text-align: center;
+    background: #780027;
+}
+
+.bridal-cta h2 {
+    color: white;
+    margin: 20px 0;
+}
+
+.bridal-cta h2 span {
+    color: #e6bc71;
+}
+
+.bridal-cta p {
+    color: #eadccf;
+    margin-bottom: 30px;
+}
+
+.bridal-cta .bridal-btn {
+    background: #c58a16;
+    color: white;
+}
+
+.bridal-cta .bridal-btn:hover {
+    background: #fff9f2;
+    color: #780027;
+}
+
+@media(max-width: 850px) {
+    .bridal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bridal-experience {
+        grid-template-columns: 1fr;
+    }
+
+    .bridal-experience-image img {
+        height: 400px;
+    }
+}
+
+@media(max-width: 550px) {
+    .bridal-hero {
+        min-height: 480px;
+    }
+
+    .bridal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bridal-services {
+        padding: 65px 6%;
+    }
+
+    .bridal-intro {
+        padding: 70px 22px;
+    }
+
+    .bridal-experience-content {
+        padding: 55px 8%;
+    }
+
+    .bridal-card-image {
+        height: 300px;
+    }
+}

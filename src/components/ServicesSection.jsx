@@ -1,10 +1,13 @@
+import { Link } from 'react-router-dom';
 import { CalendarDays, Clock, ArrowRight } from 'lucide-react';
 import { SERVICES } from '../data/homeData.js';
+import FloralAccent from './FloralAccent.jsx';
 import './ServicesSection.css';
 
 export default function ServicesSection({ onBookService }) {
   return (
-    <section id="services" className="services" aria-labelledby="services-heading">
+    <section id="services" className="services floral-host" aria-labelledby="services-heading">
+      <FloralAccent variant="bottom-left" />
       <div className="container">
         <div className="section-header reveal">
           <div className="section-header__text">
@@ -20,14 +23,10 @@ export default function ServicesSection({ onBookService }) {
               nurture your natural elegance.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onBookService('')}
-            className="text-link"
-          >
-            <span>Book Any Treatment</span>
+          <Link to="/services" className="text-link">
+            <span>View All Services</span>
             <ArrowRight size={15} aria-hidden="true" />
-          </button>
+          </Link>
         </div>
 
         <div className="services__grid">

@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Heart } from 'lucide-react';
 import { WELCOME_MEDIA } from '../data/homeData.js';
+import FloralAccent from './FloralAccent.jsx';
 import './WelcomeSection.css';
 
 export default function WelcomeSection() {
@@ -10,7 +12,8 @@ export default function WelcomeSection() {
   };
 
   return (
-    <section id="about" className="welcome" aria-labelledby="welcome-heading">
+    <section id="about" className="welcome floral-host" aria-labelledby="welcome-heading">
+      <FloralAccent variant="top-right" />
       <div className="container welcome__grid">
         <div className="welcome__visuals reveal">
           <div className="gold-frame welcome__main-frame">
@@ -74,7 +77,11 @@ export default function WelcomeSection() {
             </article>
           </div>
 
-          <div>
+          <div className="welcome__actions">
+            <Link to="/about" className="text-link">
+              <span>Read Our Story</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
             <a href="#why-choose-us" onClick={scrollToWhy} className="text-link">
               <span>Discover Our Promise</span>
               <ArrowRight size={15} aria-hidden="true" />

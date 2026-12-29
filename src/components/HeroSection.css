@@ -121,13 +121,15 @@
   }
 }
 
-.hero__frame {
+.hero__frame.gold-frame {
   aspect-ratio: 4 / 5;
   width: 100%;
+  border-radius: 999px 999px 8px 8px;
 }
 
-.hero__portrait {
+.hero__frame .hero__portrait {
   object-position: center 20%;
+  border-radius: 999px 999px 4px 4px;
 }
 
 .hero__caption-card {

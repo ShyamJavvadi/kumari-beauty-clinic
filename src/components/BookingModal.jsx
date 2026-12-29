@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { X, CalendarDays, CheckCircle2, Info } from 'lucide-react';
 import { SERVICE_OPTIONS } from '../data/homeData.js';
+import {
+  sanitizeText,
+  sanitizeMultiline,
+  sanitizePhone,
+  isValidEmail,
+  isValidPhone,
+} from '../utils/sanitize.js';
 import './BookingModal.css';
 
 const INITIAL_FORM = {
@@ -15,6 +22,7 @@ const INITIAL_FORM = {
 export default function BookingModal({ isOpen, initialService, onClose }) {
   const dialogRef = useRef(null);
   const [form, setForm] = useState(INITIAL_FORM);
+  const [sanitizedSummary, setSanitizedSummary] = useState(null);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -29,6 +37,7 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
         ...INITIAL_FORM,
         service: initialService || SERVICE_OPTIONS[0],
       });
+      setSanitizedSummary(null);
       setErrors({});
       setSubmitted(false);
       document.body.classList.add('modal-open');
@@ -61,34 +70,44 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
     }
   };
 
-  const validate = () => {
-    const next = {};
-    if (!form.name.trim()) {
-      next.name = 'Please enter your full name.';
+  const validateAndSanitize = () => {
+    const clean = {
+      name: sanitizeText(form.name, 80),
+      phone: sanitizePhone(form.phone),
+      email: sanitizeText(form.email, 254),
+      service: SERVICE_OPTIONS.includes(form.service) ? form.service : '',
+      date: sanitizeText(form.date, 10),
+      notes: sanitizeMultiline(form.notes, 600),
+    };
+
+    const nextErrors = {};
+    if (clean.name.length < 2) {
+      nextErrors.name = 'Please enter your full name.';
     }
-    const cleanPhone = form.phone.replace(/[^\d+]/g, '');
-    if (cleanPhone.length < 10) {
-      next.phone = 'Please enter a valid 10-digit phone number.';
+    if (!isValidPhone(clean.phone)) {
+      nextErrors.phone = 'Please enter a valid 10–15 digit phone number.';
     }
-    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      next.email = 'Please enter a valid email address.';
+    if (clean.email && !isValidEmail(clean.email)) {
+      nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!form.service) {
-      next.service = 'Please select a service.';
+    if (!clean.service) {
+      nextErrors.service = 'Please select a service.';
     }
-    if (!form.date) {
-      next.date = 'Please choose a preferred date.';
+    if (!clean.date || clean.date < todayStr) {
+      nextErrors.date = 'Please choose a valid upcoming date.';
     }
-    return next;
+
+    return { clean, nextErrors };
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const nextErrors = validate();
+    const { clean, nextErrors } = validateAndSanitize();
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
     }
+    setSanitizedSummary(clean);
     setSubmitted(true);
   };
 
@@ -97,6 +116,7 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
       ref={dialogRef}
       className="booking-modal"
       aria-labelledby="booking-modal-title"
+      aria-modal="true"
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -124,14 +144,14 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
           </button>
         </header>
 
-        {submitted ? (
+        {submitted && sanitizedSummary ? (
           <div className="booking-modal__success" role="status" aria-live="polite">
             <CheckCircle2 size={44} className="booking-modal__success-icon" aria-hidden="true" />
             <h3 className="headline-sm">Request Preview Captured</h3>
             <p className="body-md">
-              Thank you, <strong>{form.name}</strong>. Your enquiry for{' '}
-              <strong>{form.service}</strong> on <strong>{form.date}</strong> has passed form
-              validation.
+              Thank you, <strong>{sanitizedSummary.name}</strong>. Your enquiry for{' '}
+              <strong>{sanitizedSummary.service}</strong> on{' '}
+              <strong>{sanitizedSummary.date}</strong> has passed form validation.
             </p>
             <div className="booking-modal__notice">
               <Info size={16} aria-hidden="true" />
@@ -162,12 +182,18 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  maxLength={80}
                   placeholder="Your full name"
                   value={form.name}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'booking-name-error' : undefined}
                 />
-                {errors.name && <span className="field__error">{errors.name}</span>}
+                {errors.name && (
+                  <span id="booking-name-error" className="field__error" role="alert">
+                    {errors.name}
+                  </span>
+                )}
               </div>
 
               <div className="field">
@@ -177,12 +203,18 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
                   name="phone"
                   type="tel"
                   autoComplete="tel"
+                  maxLength={20}
                   placeholder="+91 00000 00000"
                   value={form.phone}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
                 />
-                {errors.phone && <span className="field__error">{errors.phone}</span>}
+                {errors.phone && (
+                  <span id="booking-phone-error" className="field__error" role="alert">
+                    {errors.phone}
+                  </span>
+                )}
               </div>
 
               <div className="field">
@@ -193,6 +225,7 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
                   value={form.service}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.service)}
+                  aria-describedby={errors.service ? 'booking-service-error' : undefined}
                 >
                   {SERVICE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -200,7 +233,11 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
                     </option>
                   ))}
                 </select>
-                {errors.service && <span className="field__error">{errors.service}</span>}
+                {errors.service && (
+                  <span id="booking-service-error" className="field__error" role="alert">
+                    {errors.service}
+                  </span>
+                )}
               </div>
 
               <div className="field">
@@ -213,8 +250,13 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
                   value={form.date}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.date)}
+                  aria-describedby={errors.date ? 'booking-date-error' : undefined}
                 />
-                {errors.date && <span className="field__error">{errors.date}</span>}
+                {errors.date && (
+                  <span id="booking-date-error" className="field__error" role="alert">
+                    {errors.date}
+                  </span>
+                )}
               </div>
             </div>
 
@@ -225,12 +267,18 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
                 name="email"
                 type="email"
                 autoComplete="email"
+                maxLength={254}
                 placeholder="you@example.com"
                 value={form.email}
                 onChange={handleChange}
                 aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'booking-email-error' : undefined}
               />
-              {errors.email && <span className="field__error">{errors.email}</span>}
+              {errors.email && (
+                <span id="booking-email-error" className="field__error" role="alert">
+                  {errors.email}
+                </span>
+              )}
             </div>
 
             <div className="field">
@@ -239,6 +287,7 @@ export default function BookingModal({ isOpen, initialService, onClose }) {
                 id="booking-notes"
                 name="notes"
                 rows={3}
+                maxLength={600}
                 placeholder="Share skin concerns, event details, or preferred timing..."
                 value={form.notes}
                 onChange={handleChange}

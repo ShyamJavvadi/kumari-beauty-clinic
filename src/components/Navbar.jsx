@@ -1,13 +1,34 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu, X, Lock, CalendarDays } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, CalendarDays } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 import { NAV_LINKS } from '../data/homeData.js';
 import './Navbar.css';
 
-export default function Navbar({ activeSection, onBookClick }) {
+const PAGE_ROUTES = {
+  home: '/',
+  about: '/about',
+  services: '/services',
+  bridal: '/bridal',
+  gallery: '/gallery',
+  testimonials: '/testimonials',
+  contact: '/contact',
+};
+
+export default function Navbar({ onBookClick }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const mobileRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHome = location.pathname === '/';
+
+  useEffect(() => {
+    if (mobileRef.current) {
+      mobileRef.current.inert = !menuOpen;
+    }
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -26,26 +47,56 @@ export default function Navbar({ activeSection, onBookClick }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const handleNavClick = (e, id) => {
-    e.preventDefault();
+  const handleBrandClick = (e) => {
     setMenuOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (isHome) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   const handleBookAction = () => {
     setMenuOpen(false);
-    onBookClick();
+    if (onBookClick) {
+      onBookClick();
+    } else {
+      navigate('/contact');
+    }
+  };
+
+  const renderNavItem = (item, isMobile = false) => {
+    const targetPath = PAGE_ROUTES[item.id] || '/';
+    const isItemActive = location.pathname === targetPath;
+
+    const className = isMobile
+      ? `navbar__mobile-link ${isItemActive ? 'navbar__mobile-link--active' : ''}`
+      : `navbar__link ${isItemActive ? 'navbar__link--active' : ''}`;
+
+    return (
+      <Link
+        key={item.id}
+        to={targetPath}
+        onClick={(e) => {
+          setMenuOpen(false);
+          if (item.id === 'home' && isHome) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
+        className={className}
+        aria-current={isItemActive ? 'page' : undefined}
+      >
+        {item.label}
+      </Link>
+    );
   };
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, 'home')}
+        <Link
+          to="/"
+          onClick={handleBrandClick}
           className="navbar__brand"
           aria-label="Kumari's Beauty Clinic — Home"
         >
@@ -53,38 +104,16 @@ export default function Navbar({ activeSection, onBookClick }) {
             src={logoImg}
             alt="Kumari's Beauty Clinic logo"
             className="navbar__logo"
-            width="56"
-            height="56"
+            width="108"
+            height="72"
           />
-          <span className="navbar__brand-text">
-            <span className="navbar__brand-name">Kumari&apos;s</span>
-            <span className="navbar__brand-sub">Beauty Clinic</span>
-          </span>
-        </a>
+        </Link>
 
         <nav aria-label="Primary Navigation" className="navbar__nav">
-          {NAV_LINKS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
-                aria-current={isActive ? 'location' : undefined}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+          {NAV_LINKS.map((item) => renderNavItem(item, false))}
         </nav>
 
         <div className="navbar__actions">
-          <Link to="/login" className="navbar__login-link">
-            <Lock size={14} aria-hidden="true" />
-            <span>Admin Login</span>
-          </Link>
-
           <button
             type="button"
             onClick={handleBookAction}
@@ -109,34 +138,15 @@ export default function Navbar({ activeSection, onBookClick }) {
 
       {/* Responsive Mobile Navigation Drawer */}
       <div
+        ref={mobileRef}
         id="mobile-navigation"
         className={`navbar__mobile ${menuOpen ? 'navbar__mobile--open' : ''}`}
-        hidden={!menuOpen}
+        aria-hidden={!menuOpen}
       >
         <nav aria-label="Mobile Navigation" className="container navbar__mobile-nav">
-          {NAV_LINKS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                className={`navbar__mobile-link ${isActive ? 'navbar__mobile-link--active' : ''}`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+          {NAV_LINKS.map((item) => renderNavItem(item, true))}
 
           <div className="navbar__mobile-actions">
-            <Link
-              to="/login"
-              className="btn btn-secondary navbar__mobile-btn"
-              onClick={() => setMenuOpen(false)}
-            >
-              <Lock size={15} aria-hidden="true" />
-              <span>Admin Login</span>
-            </Link>
             <button
               type="button"
               onClick={handleBookAction}

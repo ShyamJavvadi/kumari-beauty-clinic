@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Expand, ArrowRight } from 'lucide-react';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/homeData.js';
+import FloralAccent from './FloralAccent.jsx';
 import './GallerySection.css';
 
 export default function GallerySection({ onOpenLightbox }) {
@@ -15,7 +17,8 @@ export default function GallerySection({ onOpenLightbox }) {
   const displayed = showAll || activeCategory !== 'All' ? filtered : filtered.slice(0, 6);
 
   return (
-    <section id="gallery" className="gallery" aria-labelledby="gallery-heading">
+    <section id="gallery" className="gallery floral-host" aria-labelledby="gallery-heading">
+      <FloralAccent variant="bottom-right" />
       <div className="container">
         <div className="section-header reveal">
           <div className="section-header__text">
@@ -32,14 +35,10 @@ export default function GallerySection({ onOpenLightbox }) {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenLightbox(displayed, 0)}
-            className="text-link"
-          >
+          <Link to="/gallery" className="text-link">
             <span>View Gallery</span>
             <ArrowRight size={15} aria-hidden="true" />
-          </button>
+          </Link>
         </div>
 
         {/* Category Filter Pills */}

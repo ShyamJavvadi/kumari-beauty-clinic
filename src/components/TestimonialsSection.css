@@ -103,3 +103,9 @@
   font-size: 0.8rem;
   color: var(--color-muted-charcoal);
 }
+
+.testimonials__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-10);
+}
