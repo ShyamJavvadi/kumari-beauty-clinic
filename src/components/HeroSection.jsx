@@ -1,14 +1,10 @@
-import { CalendarDays, ArrowDownRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CalendarDays, ArrowRight } from 'lucide-react';
 import { HERO_MEDIA } from '../data/homeData.js';
+import FloralAccent from './FloralAccent.jsx';
 import './HeroSection.css';
 
 export default function HeroSection({ onBookClick }) {
-  const scrollToServices = (e) => {
-    e.preventDefault();
-    const target = document.getElementById('services');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <section id="home" className="hero" aria-labelledby="hero-heading">
       {/* Subtle architectural editorial background wash using clinic photography */}
@@ -21,6 +17,8 @@ export default function HeroSection({ onBookClick }) {
         />
         <div className="hero__bg-overlay" />
       </div>
+
+      <FloralAccent variant="hero-bl" />
 
       <div className="container hero__grid">
         <div className="hero__content">
@@ -48,14 +46,10 @@ export default function HeroSection({ onBookClick }) {
               <CalendarDays size={16} aria-hidden="true" />
               <span>Book Your Appointment</span>
             </button>
-            <a
-              href="#services"
-              onClick={scrollToServices}
-              className="btn btn-secondary btn-lg"
-            >
+            <Link to="/services" className="btn btn-secondary btn-lg">
               <span>Explore Our Services</span>
-              <ArrowDownRight size={16} aria-hidden="true" />
-            </a>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
 
           <dl className="hero__pillars" aria-label="Clinic highlights">

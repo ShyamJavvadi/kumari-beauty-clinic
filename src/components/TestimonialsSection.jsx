@@ -1,4 +1,5 @@
-import { Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Star, ArrowRight } from 'lucide-react';
 import { TESTIMONIALS } from '../data/homeData.js';
 import './TestimonialsSection.css';
 
@@ -51,6 +52,13 @@ export default function TestimonialsSection() {
               </footer>
             </article>
           ))}
+        </div>
+
+        <div className="testimonials__footer">
+          <Link to="/testimonials" className="text-link">
+            <span>View All Testimonials</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

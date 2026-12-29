@@ -6,7 +6,7 @@ import serviceBridal from '../assets/service-bridal.jpg';
 import serviceParty from '../assets/service-party.jpg';
 import serviceBeauty from '../assets/service-beauty.jpg';
 import clinicInterior from '../assets/clinic-interior.jpg';
-import bridalDaytime from '../assets/bridal-daytime.jpg';
+import bridalDaytime from '../assets/hero-portrait.jpg';
 
 export const HERO_MEDIA = {
   portrait: heroPortrait,

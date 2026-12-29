@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CalendarDays, MapPin, Phone, Clock, Mail } from 'lucide-react';
 import { CONTACT_INFO } from '../data/homeData.js';
 import './AppointmentSection.css';
@@ -31,10 +32,10 @@ export default function AppointmentSection({ onBookClick }) {
               <CalendarDays size={16} aria-hidden="true" />
               <span>Book Appointment</span>
             </button>
-            <a href={`mailto:${CONTACT_INFO.email}`} className="btn btn-outline-light btn-lg">
+            <Link to="/contact" className="btn btn-outline-light btn-lg">
               <Mail size={16} aria-hidden="true" />
-              <span>Email Concierge</span>
-            </a>
+              <span>Contact Concierge</span>
+            </Link>
           </div>
         </div>
 

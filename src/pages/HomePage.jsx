@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import Navbar from '../components/Navbar.jsx';
 import HeroSection from '../components/HeroSection.jsx';
 import WelcomeSection from '../components/WelcomeSection.jsx';
@@ -11,43 +11,12 @@ import AppointmentSection from '../components/AppointmentSection.jsx';
 import Footer from '../components/Footer.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import LightboxModal from '../components/LightboxModal.jsx';
-import { NAV_LINKS } from '../data/homeData.js';
-import { useRevealOnScroll } from '../hooks/useRevealOnScroll.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 export default function HomePage() {
-  const [activeSection, setActiveSection] = useState('home');
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingService, setBookingService] = useState('');
   const [lightboxState, setLightboxState] = useState({ items: [], index: null });
-
-  useRevealOnScroll();
-
-  useEffect(() => {
-    const sectionIds = NAV_LINKS.map((item) => item.id);
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (!sections.length || !('IntersectionObserver' in window)) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
 
   const openBooking = useCallback((serviceName = '') => {
     setBookingService(serviceName);
@@ -72,11 +41,13 @@ export default function HomePage() {
 
   return (
     <div className="page-shell">
-      <a href="#main-content" className="skip-link">
-        Skip to main content
-      </a>
+      <PageMeta
+        title="Kumari's Beauty Clinic — Where Beauty Meets Elegance"
+        description="Where beauty meets care, confidence and elegance. Experience personalised facial treatments, skin care, hair care, bridal artistry, and luxury beauty care at Kumari's Beauty Clinic."
+        path="/"
+      />
 
-      <Navbar activeSection={activeSection} onBookClick={() => openBooking('')} />
+      <Navbar onBookClick={() => openBooking('')} />
 
       <main id="main-content">
         <HeroSection onBookClick={() => openBooking('')} />

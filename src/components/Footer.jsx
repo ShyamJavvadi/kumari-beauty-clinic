@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Instagram, Facebook, MessageCircle } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 import { NAV_LINKS, SERVICES, CONTACT_INFO, SOCIAL_LINKS } from '../data/homeData.js';
@@ -10,23 +10,39 @@ const SOCIAL_ICON_MAP = {
   WhatsApp: MessageCircle,
 };
 
+const PAGE_ROUTES = {
+  home: '/',
+  about: '/about',
+  services: '/services',
+  bridal: '/bridal',
+  gallery: '/gallery',
+  testimonials: '/testimonials',
+  contact: '/contact',
+};
+
 export default function Footer({ onBookService }) {
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
-    const target = document.getElementById(id);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const navigate = useNavigate();
+
+  const handleServiceClick = (bookingLabel) => {
+    if (onBookService) {
+      onBookService(bookingLabel);
+    } else {
+      navigate('/services');
+    }
   };
 
   return (
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img
-            src={logoImg}
-            alt="Kumari's Beauty Clinic Logo"
-            className="footer__logo"
-            loading="lazy"
-          />
+          <Link to="/" aria-label="Kumari's Beauty Clinic — Home">
+            <img
+              src={logoImg}
+              alt="Kumari's Beauty Clinic Logo"
+              className="footer__logo"
+              loading="lazy"
+            />
+          </Link>
           <p className="body-sm footer__tagline">
             A women&apos;s beauty salon and beauty clinic dedicated to refined care, elegance, and
             lasting confidence.
@@ -35,15 +51,14 @@ export default function Footer({ onBookService }) {
             {SOCIAL_LINKS.map((social) => {
               const Icon = SOCIAL_ICON_MAP[social.label] || MessageCircle;
               return (
-                <a
+                <Link
                   key={social.label}
-                  href={social.href}
-                  onClick={(e) => scrollToSection(e, 'contact')}
+                  to="/contact"
                   aria-label={`${social.label} (placeholder link)`}
                   className="footer__social-btn"
                 >
                   <Icon size={17} aria-hidden="true" />
-                </a>
+                </Link>
               );
             })}
           </div>
@@ -54,13 +69,9 @@ export default function Footer({ onBookService }) {
           <ul className="footer__list">
             {NAV_LINKS.map((item) => (
               <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  onClick={(e) => scrollToSection(e, item.id)}
-                  className="footer__link"
-                >
+                <Link to={PAGE_ROUTES[item.id] || '/'} className="footer__link">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li>
@@ -78,7 +89,7 @@ export default function Footer({ onBookService }) {
               <li key={service.id}>
                 <button
                   type="button"
-                  onClick={() => onBookService(service.bookingLabel)}
+                  onClick={() => handleServiceClick(service.bookingLabel)}
                   className="footer__link footer__link-btn"
                 >
                   {service.title}

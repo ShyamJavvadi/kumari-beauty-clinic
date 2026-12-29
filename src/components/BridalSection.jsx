@@ -1,10 +1,13 @@
-import { CalendarDays, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CalendarDays, Check, ArrowRight } from 'lucide-react';
 import { BRIDAL_FEATURE } from '../data/homeData.js';
+import FloralAccent from './FloralAccent.jsx';
 import './BridalSection.css';
 
 export default function BridalSection({ onBookBridal }) {
   return (
-    <section id="bridal" className="bridal" aria-labelledby="bridal-heading">
+    <section id="bridal" className="bridal floral-host" aria-labelledby="bridal-heading">
+      <FloralAccent variant="top-right" />
       <div className="container">
         <div className="bridal__grid">
           <div className="bridal__media reveal">
@@ -54,13 +57,10 @@ export default function BridalSection({ onBookBridal }) {
                 <CalendarDays size={16} aria-hidden="true" />
                 <span>Book Bridal Appointment</span>
               </button>
-              <button
-                type="button"
-                onClick={() => onBookBridal('Pre-Bridal Consultation')}
-                className="btn btn-secondary btn-lg"
-              >
-                <span>Pre-Bridal Consultation</span>
-              </button>
+              <Link to="/bridal" className="btn btn-secondary btn-lg">
+                <span>Explore Bridal Experience</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

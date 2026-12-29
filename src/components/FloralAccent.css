@@ -1,0 +1,108 @@
+/* Hosts that carry diagonal background florals without affecting sticky Navbar */
+.floral-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.floral-host > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.floral-accent {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  width: clamp(190px, 24vw, 330px);
+  line-height: 0;
+}
+
+.floral-accent__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Diagonal Opposing Corner Rhythm */
+.floral-accent--hero-bl {
+  left: -52px;
+  bottom: -64px;
+  opacity: 0.2;
+  transform: rotate(18deg);
+}
+
+.floral-accent--top-right {
+  top: -54px;
+  right: -46px;
+  opacity: 0.18;
+  transform: rotate(-16deg) scaleX(-1);
+}
+
+.floral-accent--bottom-left {
+  bottom: -62px;
+  left: -48px;
+  opacity: 0.15;
+  transform: rotate(16deg);
+}
+
+.floral-accent--bottom-right {
+  bottom: -58px;
+  right: -44px;
+  opacity: 0.15;
+  transform: rotate(-15deg);
+}
+
+/* Subtle breathing sway on desktop */
+@media (min-width: 768px) {
+  .floral-accent__img {
+    animation: floralSway 9s ease-in-out infinite;
+  }
+}
+
+@keyframes floralSway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.2deg);
+  }
+}
+
+/* Keep mobile typography spacious and crystal clear */
+@media (max-width: 767px) {
+  .floral-accent {
+    width: clamp(140px, 38vw, 200px);
+  }
+
+  .floral-accent--hero-bl {
+    left: -42px;
+    bottom: -48px;
+    opacity: 0.13;
+  }
+
+  .floral-accent--top-right {
+    top: -40px;
+    right: -36px;
+    opacity: 0.11;
+  }
+
+  .floral-accent--bottom-left {
+    bottom: -44px;
+    left: -38px;
+    opacity: 0.1;
+  }
+
+  .floral-accent--bottom-right {
+    bottom: -42px;
+    right: -34px;
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floral-accent__img {
+    animation: none;
+  }
+}
