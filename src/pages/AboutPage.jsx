@@ -5,10 +5,10 @@ import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import PageMeta from '../components/PageMeta.jsx';
-import clinicInterior from '../assets/clinic-interior.jpg';
-import heroPortrait from '../assets/hero-portrait.jpg';
-import serviceHaircare from '../assets/service-haircare.jpg';
-import serviceFacial from '../assets/service-facial.jpg';
+import clinicInterior from '../assets/clinic-interior.webp';
+import heroPortrait from '../assets/hero-portrait.webp';
+import serviceHaircare from '../assets/service-haircare.webp';
+import serviceFacial from '../assets/service-facial.webp';
 import './AboutPage.css';
 
 const teamMembers = [

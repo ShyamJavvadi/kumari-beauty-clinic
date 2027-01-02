@@ -39,7 +39,10 @@ export default function ServicesSection({ onBookService }) {
                 <img
                   src={service.image}
                   alt={service.alt}
+                  width={service.width}
+                  height={service.height}
                   loading="lazy"
+                  decoding="async"
                   className="service-card__img"
                 />
                 <span className="service-card__duration">

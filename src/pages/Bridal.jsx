@@ -4,9 +4,9 @@ import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import PageMeta from '../components/PageMeta.jsx';
-import serviceBridal from '../assets/service-bridal.jpg';
-import serviceParty from '../assets/service-party.jpg';
-import bridalDaytime from '../assets/hero-portrait.jpg';
+import serviceBridal from '../assets/service-bridal.webp';
+import serviceParty from '../assets/service-party.webp';
+import bridalDaytime from '../assets/hero-portrait.webp';
 import './bridal.css';
 
 const bridalServices = [

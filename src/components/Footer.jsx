@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Instagram, Facebook, MessageCircle } from 'lucide-react';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/logo.webp';
 import { NAV_LINKS, SERVICES, CONTACT_INFO, SOCIAL_LINKS } from '../data/homeData.js';
 import './Footer.css';
 
@@ -40,7 +40,10 @@ export default function Footer({ onBookService }) {
               src={logoImg}
               alt="Kumari's Beauty Clinic Logo"
               className="footer__logo"
+              width="384"
+              height="256"
               loading="lazy"
+              decoding="async"
             />
           </Link>
           <p className="body-sm footer__tagline">

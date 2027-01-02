@@ -163,6 +163,10 @@
   gap: var(--space-4);
 }
 
+.booking-modal__success strong {
+  font-weight: 600;
+}
+
 .booking-modal__success-icon {
   color: var(--color-success);
 }

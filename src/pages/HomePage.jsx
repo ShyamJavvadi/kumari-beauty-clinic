@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, lazy, Suspense } from 'react';
 import Navbar from '../components/Navbar.jsx';
 import HeroSection from '../components/HeroSection.jsx';
 import WelcomeSection from '../components/WelcomeSection.jsx';
@@ -9,17 +9,21 @@ import GallerySection from '../components/GallerySection.jsx';
 import TestimonialsSection from '../components/TestimonialsSection.jsx';
 import AppointmentSection from '../components/AppointmentSection.jsx';
 import Footer from '../components/Footer.jsx';
-import BookingModal from '../components/BookingModal.jsx';
-import LightboxModal from '../components/LightboxModal.jsx';
 import PageMeta from '../components/PageMeta.jsx';
+
+const BookingModal = lazy(() => import('../components/BookingModal.jsx'));
+const LightboxModal = lazy(() => import('../components/LightboxModal.jsx'));
 
 export default function HomePage() {
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [hasOpenedBooking, setHasOpenedBooking] = useState(false);
   const [bookingService, setBookingService] = useState('');
   const [lightboxState, setLightboxState] = useState({ items: [], index: null });
+  const [hasOpenedLightbox, setHasOpenedLightbox] = useState(false);
 
   const openBooking = useCallback((serviceName = '') => {
     setBookingService(serviceName);
+    setHasOpenedBooking(true);
     setBookingOpen(true);
   }, []);
 
@@ -28,6 +32,7 @@ export default function HomePage() {
   }, []);
 
   const openLightbox = useCallback((items, index) => {
+    setHasOpenedLightbox(true);
     setLightboxState({ items, index });
   }, []);
 
@@ -62,18 +67,26 @@ export default function HomePage() {
 
       <Footer onBookService={openBooking} />
 
-      <BookingModal
-        isOpen={bookingOpen}
-        initialService={bookingService}
-        onClose={closeBooking}
-      />
+      {hasOpenedBooking && (
+        <Suspense fallback={null}>
+          <BookingModal
+            isOpen={bookingOpen}
+            initialService={bookingService}
+            onClose={closeBooking}
+          />
+        </Suspense>
+      )}
 
-      <LightboxModal
-        items={lightboxState.items}
-        currentIndex={lightboxState.index}
-        onClose={closeLightbox}
-        onNavigate={navigateLightbox}
-      />
+      {hasOpenedLightbox && (
+        <Suspense fallback={null}>
+          <LightboxModal
+            items={lightboxState.items}
+            currentIndex={lightboxState.index}
+            onClose={closeLightbox}
+            onNavigate={navigateLightbox}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

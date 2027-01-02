@@ -74,7 +74,14 @@ export default function GallerySection({ onOpenLightbox }) {
               aria-label={`Inspect ${item.title}`}
             >
               <div className="gallery-card__media">
-                <img src={item.image} alt={item.alt} loading="lazy" />
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="gallery-card__overlay" aria-hidden="true">
                   <Expand size={18} />
                   <span>Preview</span>

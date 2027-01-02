@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import PageMeta from '../components/PageMeta.jsx';
-import serviceBeauty from '../assets/service-beauty.jpg';
+import serviceBeauty from '../assets/service-beauty.webp';
 import './testimonials.css';
 
 const reviews = [

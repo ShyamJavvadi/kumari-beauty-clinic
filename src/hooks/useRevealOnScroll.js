@@ -39,55 +39,100 @@ const AUTO_REVEAL_SELECTOR = [
 
 /**
  * Adds `.is-visible` to `.reveal` elements (and auto-enhanced content blocks
- * across inner pages) as they enter the viewport. Respects `prefers-reduced-motion`.
+ * across inner pages) as they enter the viewport. Also watches dynamically
+ * mounted elements (e.g. after React.lazy Suspense resolves) and respects
+ * `prefers-reduced-motion`.
  */
 export function useRevealOnScroll(triggerKey = '') {
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const autoNodes = document.querySelectorAll(AUTO_REVEAL_SELECTOR);
+    const canObserve = !prefersReduced && 'IntersectionObserver' in window;
+    const observed = new WeakSet();
 
-    autoNodes.forEach((el, idx) => {
-      if (!el.classList.contains('reveal')) {
-        el.classList.add('reveal');
-        // Subtle stagger for repeated sibling cards
-        if (el.parentElement && el.parentElement.children.length > 1) {
-          const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
-          const delaySlot = (siblingIndex % 4) + 1;
-          if (delaySlot > 1 && delaySlot <= 4) {
-            el.classList.add(`reveal-delay-${delaySlot - 1}`);
+    const observer = canObserve
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: '0px 0px -16px 0px' }
+        )
+      : null;
+
+    const enhanceAndObserve = (root = document) => {
+      if (!root.querySelectorAll) return;
+
+      const autoNodes = root.querySelectorAll(AUTO_REVEAL_SELECTOR);
+      autoNodes.forEach((el, idx) => {
+        if (!el.classList.contains('reveal')) {
+          el.classList.add('reveal');
+          if (el.parentElement && el.parentElement.children.length > 1) {
+            const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+            const delaySlot = (siblingIndex % 4) + 1;
+            if (delaySlot > 1 && delaySlot <= 4) {
+              el.classList.add(`reveal-delay-${delaySlot - 1}`);
+            }
+          } else if (idx % 3 === 1) {
+            el.classList.add('reveal-delay-1');
           }
-        } else if (idx % 3 === 1) {
-          el.classList.add('reveal-delay-1');
         }
+      });
+
+      const candidates = new Set(root.querySelectorAll('.reveal'));
+      if (root instanceof Element && root.classList.contains('reveal')) {
+        candidates.add(root);
       }
-    });
 
-    const elements = document.querySelectorAll('.reveal');
-    if (!elements.length) return;
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
+      candidates.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+        if (!observer) {
+          el.classList.add('is-visible');
+          return;
+        }
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top < viewportHeight && rect.bottom > 0) {
+          el.classList.add('is-visible');
+          return;
+        }
+        if (rect.bottom <= 0) {
+          el.classList.add('is-visible');
+          return;
+        }
+
+        if (!observed.has(el)) {
+          observed.add(el);
+          observer.observe(el);
+        }
+      });
+    };
+
+    enhanceAndObserve(document);
+
+    const mountRoot = document.getElementById('root') || document.body;
+    const mutationObserver = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        if (mutation.addedNodes.length === 0) continue;
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof Element) {
+            enhanceAndObserve(node);
           }
         });
-      },
-      { threshold: 0.02, rootMargin: '0px 0px -24px 0px' }
-    );
-
-    elements.forEach((el) => {
-      if (!el.classList.contains('is-visible')) {
-        observer.observe(el);
       }
     });
 
-    return () => observer.disconnect();
+    mutationObserver.observe(mountRoot, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      if (observer) observer.disconnect();
+    };
   }, [triggerKey]);
 }

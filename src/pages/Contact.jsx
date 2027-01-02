@@ -11,7 +11,7 @@ import {
   isValidEmail,
   isValidPhone,
 } from '../utils/sanitize.js';
-import clinicInterior from '../assets/clinic-interior.jpg';
+import clinicInterior from '../assets/clinic-interior.webp';
 import './contact.css';
 
 function Contact() {

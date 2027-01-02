@@ -1,25 +1,33 @@
-import heroPortrait from '../assets/hero-portrait.jpg';
-import serviceFacial from '../assets/service-facial.jpg';
-import serviceSkincare from '../assets/service-skincare.jpg';
-import serviceHaircare from '../assets/service-haircare.jpg';
-import serviceBridal from '../assets/service-bridal.jpg';
-import serviceParty from '../assets/service-party.jpg';
-import serviceBeauty from '../assets/service-beauty.jpg';
-import clinicInterior from '../assets/clinic-interior.jpg';
-import bridalDaytime from '../assets/hero-portrait.jpg';
+import heroPortrait from '../assets/hero-portrait.webp';
+import serviceFacial from '../assets/service-facial.webp';
+import serviceSkincare from '../assets/service-skincare.webp';
+import serviceHaircare from '../assets/service-haircare.webp';
+import serviceBridal from '../assets/service-bridal.webp';
+import serviceParty from '../assets/service-party.webp';
+import serviceBeauty from '../assets/service-beauty.webp';
+import clinicInterior from '../assets/clinic-interior.webp';
+import bridalDaytime from '../assets/hero-portrait.webp';
 
 export const HERO_MEDIA = {
   portrait: heroPortrait,
   portraitAlt: "Radiant woman with luminous natural skin at Kumari's Beauty Clinic",
+  portraitWidth: 600,
+  portraitHeight: 896,
   backdrop: clinicInterior,
   backdropAlt: "Warm sunlit interior of Kumari's Beauty Clinic",
+  backdropWidth: 1024,
+  backdropHeight: 768,
 };
 
 export const WELCOME_MEDIA = {
   interior: clinicInterior,
   interiorAlt: "Kumari's Beauty Clinic serene reception lounge and styling suite",
+  interiorWidth: 1024,
+  interiorHeight: 768,
   detail: serviceBeauty,
   detailAlt: 'Calm private beauty treatment room with natural botanical oils',
+  detailWidth: 960,
+  detailHeight: 720,
 };
 
 export const NAV_LINKS = [
@@ -42,6 +50,8 @@ export const SERVICES = [
       'Restorative, hydrating facials tailored to nourish, brighten, and soothe your complexion in unhurried comfort.',
     duration: '60 mins',
     image: serviceFacial,
+    width: 389,
+    height: 284,
     alt: "Serene hydrating facial treatment at Kumari's Beauty Clinic",
   },
   {
@@ -53,6 +63,8 @@ export const SERVICES = [
       'Personalised skin consultations, barrier-calming rituals, and gentle routines designed around your unique skin needs.',
     duration: '45 mins',
     image: serviceSkincare,
+    width: 960,
+    height: 720,
     alt: 'Personalised skincare consultation and radiant glow ritual',
   },
   {
@@ -64,6 +76,8 @@ export const SERVICES = [
       'Precision styling, scalp nourishment, botanical gloss treatments, and silk blowouts crafted for healthy, luminous hair.',
     duration: '60–75 mins',
     image: serviceHaircare,
+    width: 960,
+    height: 720,
     alt: 'Glossy wavy hair care styling at the clinic',
   },
   {
@@ -75,6 +89,8 @@ export const SERVICES = [
       'Poised, long-wearing bridal artistry paired with pre-bridal preparation and graceful drape setting for your special day.',
     duration: '180 mins',
     image: serviceBridal,
+    width: 768,
+    height: 1024,
     alt: 'South Asian bride in royal burgundy lehenga with refined bridal makeup',
   },
   {
@@ -86,6 +102,8 @@ export const SERVICES = [
       'Weightless soft-glam and occasion makeup tailored to your outfit, lighting, and personal elegance.',
     duration: '75 mins',
     image: serviceParty,
+    width: 960,
+    height: 720,
     alt: 'Soft-glam occasion and party makeup portrait',
   },
   {
@@ -97,6 +115,8 @@ export const SERVICES = [
       'Complete grooming, threading, gentle waxing, brow shaping, and serene aromatherapy care inside private treatment suites.',
     duration: '30–90 mins',
     image: serviceBeauty,
+    width: 960,
+    height: 720,
     alt: 'Private beauty and aromatherapy treatment suite',
   },
 ];
@@ -146,6 +166,8 @@ export const WHY_CHOOSE_US = [
 
 export const BRIDAL_FEATURE = {
   mainImage: serviceBridal,
+  mainWidth: 768,
+  mainHeight: 1024,
   mainAlt: "Classic royal burgundy bridal artistry at Kumari's Beauty Clinic",
   highlights: [
     'Customised pre-bridal skin prep & glow roadmap',
@@ -158,18 +180,24 @@ export const BRIDAL_FEATURE = {
       title: 'Classic Royal Bridal',
       caption: 'Velvet complexion finish, sculpted eyes, and timeless floral hair setting.',
       image: serviceBridal,
+      width: 768,
+      height: 1024,
       alt: 'Classic royal burgundy Indian bridal look',
     },
     {
       title: 'Luminous Reception Look',
       caption: 'Champagne shimmer and romantic waves crafted for evening celebrations.',
       image: serviceParty,
+      width: 960,
+      height: 720,
       alt: 'Luminous evening reception makeup with champagne shimmer',
     },
     {
       title: 'Daytime Ceremony Glow',
       caption: 'Breathable, sunlit beauty suited for mehendi, haldi, and daytime rituals.',
       image: bridalDaytime,
+      width: 600,
+      height: 896,
       alt: 'Fresh dewy daytime bridal glow look',
     },
   ],
@@ -183,6 +211,8 @@ export const GALLERY_ITEMS = [
     title: 'Royal Burgundy Bridal Portrait',
     category: 'Bridal',
     image: serviceBridal,
+    width: 768,
+    height: 1024,
     alt: 'Royal burgundy bridal makeup and jewelry portrait',
   },
   {
@@ -190,6 +220,8 @@ export const GALLERY_ITEMS = [
     title: 'Luminous Occasion Makeup',
     category: 'Makeup',
     image: serviceParty,
+    width: 960,
+    height: 720,
     alt: 'Soft-glam evening occasion makeup',
   },
   {
@@ -197,6 +229,8 @@ export const GALLERY_ITEMS = [
     title: 'Reception & Styling Lounge',
     category: 'Salon',
     image: clinicInterior,
+    width: 1024,
+    height: 768,
     alt: "Warm ivory reception lounge inside Kumari's Beauty Clinic",
   },
   {
@@ -204,6 +238,8 @@ export const GALLERY_ITEMS = [
     title: 'Hydra-Glow Facial Ritual',
     category: 'Skin',
     image: serviceFacial,
+    width: 389,
+    height: 284,
     alt: 'Hydrating facial ritual in a serene treatment suite',
   },
   {
@@ -211,6 +247,8 @@ export const GALLERY_ITEMS = [
     title: 'Silk Waves & Botanical Gloss',
     category: 'Hair',
     image: serviceHaircare,
+    width: 960,
+    height: 720,
     alt: 'Healthy glossy wavy hair styling',
   },
   {
@@ -218,6 +256,8 @@ export const GALLERY_ITEMS = [
     title: 'Daytime Ceremony Radiance',
     category: 'Bridal',
     image: bridalDaytime,
+    width: 600,
+    height: 896,
     alt: 'Sunlit natural daytime ceremony beauty portrait',
   },
   {
@@ -225,6 +265,8 @@ export const GALLERY_ITEMS = [
     title: 'Private Treatment Sanctuary',
     category: 'Salon',
     image: serviceBeauty,
+    width: 960,
+    height: 720,
     alt: 'Calm private aromatherapy treatment suite',
   },
   {
@@ -232,6 +274,8 @@ export const GALLERY_ITEMS = [
     title: 'Personalised Skin Care',
     category: 'Skin',
     image: serviceSkincare,
+    width: 960,
+    height: 720,
     alt: 'Personalised skin care consultation and glow treatment',
   },
 ];

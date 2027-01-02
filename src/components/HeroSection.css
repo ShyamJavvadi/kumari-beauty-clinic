@@ -17,7 +17,6 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.14;
-  filter: blur(1px);
 }
 
 .hero__bg-overlay {

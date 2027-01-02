@@ -20,14 +20,20 @@ export default function WelcomeSection() {
             <img
               src={WELCOME_MEDIA.interior}
               alt={WELCOME_MEDIA.interiorAlt}
+              width={WELCOME_MEDIA.interiorWidth}
+              height={WELCOME_MEDIA.interiorHeight}
               loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="welcome__inset-frame">
             <img
               src={WELCOME_MEDIA.detail}
               alt={WELCOME_MEDIA.detailAlt}
+              width={WELCOME_MEDIA.detailWidth}
+              height={WELCOME_MEDIA.detailHeight}
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

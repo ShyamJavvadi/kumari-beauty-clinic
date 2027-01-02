@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useRevealOnScroll } from './hooks/useRevealOnScroll.js';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 
-const HomePage = lazy(() => import('./pages/HomePage.jsx'));
+import HomePage from './pages/HomePage.jsx';
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
 const Services = lazy(() => import('./pages/Services.jsx'));

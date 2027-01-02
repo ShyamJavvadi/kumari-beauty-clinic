@@ -4,14 +4,14 @@ import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import BookingModal from '../components/BookingModal.jsx';
 import PageMeta from '../components/PageMeta.jsx';
-import serviceBridal from '../assets/service-bridal.jpg';
-import serviceParty from '../assets/service-party.jpg';
-import serviceFacial from '../assets/service-facial.jpg';
-import serviceHaircare from '../assets/service-haircare.jpg';
-import serviceSkincare from '../assets/service-skincare.jpg';
-import serviceBeauty from '../assets/service-beauty.jpg';
-import clinicInterior from '../assets/clinic-interior.jpg';
-import bridalDaytime from '../assets/hero-portrait.jpg';
+import serviceBridal from '../assets/service-bridal.webp';
+import serviceParty from '../assets/service-party.webp';
+import serviceFacial from '../assets/service-facial.webp';
+import serviceHaircare from '../assets/service-haircare.webp';
+import serviceSkincare from '../assets/service-skincare.webp';
+import serviceBeauty from '../assets/service-beauty.webp';
+import clinicInterior from '../assets/clinic-interior.webp';
+import bridalDaytime from '../assets/hero-portrait.webp';
 import './gallery.css';
 
 const galleryImages = [

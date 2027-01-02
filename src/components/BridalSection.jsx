@@ -15,7 +15,10 @@ export default function BridalSection({ onBookBridal }) {
               <img
                 src={BRIDAL_FEATURE.mainImage}
                 alt={BRIDAL_FEATURE.mainAlt}
+                width={BRIDAL_FEATURE.mainWidth}
+                height={BRIDAL_FEATURE.mainHeight}
                 loading="lazy"
+                decoding="async"
                 className="bridal__img"
               />
             </div>
@@ -73,7 +76,14 @@ export default function BridalSection({ onBookBridal }) {
               className={`bridal-look reveal reveal-delay-${idx + 1}`}
             >
               <div className="bridal-look__media">
-                <img src={look.image} alt={look.alt} loading="lazy" />
+                <img
+                  src={look.image}
+                  alt={look.alt}
+                  width={look.width}
+                  height={look.height}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="bridal-look__body">
                 <h3 className="headline-sm">{look.title}</h3>

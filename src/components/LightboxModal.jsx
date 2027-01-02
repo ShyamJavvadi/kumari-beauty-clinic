@@ -58,7 +58,14 @@ export default function LightboxModal({ items, currentIndex, onClose, onNavigate
       {current && (
         <div className="lightbox__panel">
           <div className="lightbox__image-wrap">
-            <img src={current.image} alt={current.alt} className="lightbox__image" />
+            <img
+              src={current.image}
+              alt={current.alt}
+              width={current.width}
+              height={current.height}
+              decoding="async"
+              className="lightbox__image"
+            />
             <button
               type="button"
               className="lightbox__close"

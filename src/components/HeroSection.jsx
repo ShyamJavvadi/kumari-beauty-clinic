@@ -13,12 +13,14 @@ export default function HeroSection({ onBookClick }) {
           src={HERO_MEDIA.backdrop}
           alt=""
           className="hero__bg-img"
+          width={HERO_MEDIA.backdropWidth}
+          height={HERO_MEDIA.backdropHeight}
           decoding="async"
         />
         <div className="hero__bg-overlay" />
       </div>
 
-      <FloralAccent variant="hero-bl" />
+      <FloralAccent variant="hero-bl" eager />
 
       <div className="container hero__grid">
         <div className="hero__content">
@@ -74,6 +76,9 @@ export default function HeroSection({ onBookClick }) {
               src={HERO_MEDIA.portrait}
               alt={HERO_MEDIA.portraitAlt}
               className="hero__portrait"
+              width={HERO_MEDIA.portraitWidth}
+              height={HERO_MEDIA.portraitHeight}
+              decoding="async"
               {...{ fetchpriority: 'high' }}
             />
           </div>
